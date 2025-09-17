@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3 uid="uid://qveklxo57fkx"]
+
+[ext_resource type="Texture2D" uid="uid://crkp7p7ldd7d" path="res://assets/sprites/Box_Orange_Square.png" id="1_7otp1"]
+[ext_resource type="Script" uid="uid://mbidxiq1xs06" path="res://scripts/Control_script.gd" id="1_xvxy5"]
+[ext_resource type="Texture2D" uid="uid://bn0ets5quymkv" path="res://icon.svg" id="3_nw17k"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8b1cm"]
+texture = ExtResource("1_7otp1")
+
+[node name="FishingMinigame" type="CanvasLayer"]
+process_mode = 3
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xvxy5")
+
+[node name="PanelContainer" type="PanelContainer" parent="Control"]
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 0
+offset_left = 404.0
+offset_top = 148.0
+offset_right = 724.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8b1cm")
+
+[node name="Rock" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 368.0
+offset_right = 500.0
+offset_bottom = 391.0
+text = "ROCK"
+horizontal_alignment = 1
+
+[node name="Paper" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 368.0
+offset_right = 585.0
+offset_bottom = 391.0
+text = "PAPER"
+horizontal_alignment = 1
+
+[node name="Scissors" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 613.0
+offset_top = 367.0
+offset_right = 687.0
+offset_bottom = 390.0
+text = "SCISSORS"
+horizontal_alignment = 1
+
+[node name="Option" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 392.0
+offset_right = 668.0
+offset_bottom = 415.0
+text = "1                 2                   3"
+
+[node name="CPU" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 219.0
+offset_right = 584.0
+offset_bottom = 242.0
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Control"]
+position = Vector2(560, 254)
+texture = ExtResource("3_nw17k")
+
+[node name="Timer" type="Timer" parent="Control"]
+
+[connection signal="timeout" from="Control/Timer" to="Control" method="_on_timer_timeout"]

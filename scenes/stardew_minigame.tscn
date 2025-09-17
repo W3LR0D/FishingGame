@@ -1,0 +1,90 @@
+[gd_scene load_steps=13 format=3 uid="uid://d0ox6bjavkrc8"]
+
+[ext_resource type="Script" uid="uid://b6ggrytgv3tcx" path="res://scripts/control_stardew_script.gd" id="1_hlcbr"]
+[ext_resource type="Texture2D" uid="uid://crkp7p7ldd7d" path="res://assets/sprites/Box_Orange_Square.png" id="2_abm5q"]
+[ext_resource type="Texture2D" uid="uid://bln2qq5joimdn" path="res://assets/sprites/stardew_game_bar.png" id="3_l64wu"]
+[ext_resource type="Texture2D" uid="uid://btdvdmeeujppk" path="res://assets/sprites/fish_capture_bar.png" id="4_rxkvv"]
+[ext_resource type="Texture2D" uid="uid://0twraykfui6v" path="res://assets/sprites/stardew_fish.png" id="5_ps108"]
+[ext_resource type="Texture2D" uid="uid://c2jblrxotsbpj" path="res://assets/sprites/progress_bar_back.png" id="6_ps108"]
+[ext_resource type="Texture2D" uid="uid://b58xvgsebj2jb" path="res://assets/sprites/progress_bar_over.png" id="7_y1vp3"]
+[ext_resource type="Texture2D" uid="uid://b8ddwpr66p667" path="res://assets/sprites/progress_bar_fill.png" id="8_toxfo"]
+[ext_resource type="FontFile" uid="uid://bgk0cfm84xg8n" path="res://assets/Fonts/PixelOperator8.ttf" id="9_y1vp3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y1vp3"]
+texture = ExtResource("2_abm5q")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_toxfo"]
+size = Vector2(16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kxgpo"]
+size = Vector2(14, 14)
+
+[node name="Stardew_minigame" type="CanvasLayer"]
+process_mode = 3
+
+[node name="Control" type="Control" parent="."]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = 400.0
+offset_top = 150.0
+offset_right = 440.0
+offset_bottom = 190.0
+script = ExtResource("1_hlcbr")
+
+[node name="Timer" type="Timer" parent="Control"]
+
+[node name="PanelContainer" type="PanelContainer" parent="Control"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_y1vp3")
+
+[node name="FishingBar" type="Sprite2D" parent="Control"]
+position = Vector2(64, 160)
+texture = ExtResource("3_l64wu")
+
+[node name="CaptureArea" type="Area2D" parent="Control"]
+position = Vector2(64, 260)
+scale = Vector2(1, 1.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/CaptureArea"]
+shape = SubResource("RectangleShape2D_toxfo")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/CaptureArea"]
+texture = ExtResource("4_rxkvv")
+
+[node name="Fish" type="Area2D" parent="Control"]
+position = Vector2(64, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Fish"]
+shape = SubResource("RectangleShape2D_kxgpo")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Fish"]
+texture = ExtResource("5_ps108")
+
+[node name="FishingProgress" type="TextureProgressBar" parent="Control"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 32.0
+offset_right = 168.0
+offset_bottom = 288.0
+max_value = 400.0
+value = 150.0
+fill_mode = 3
+texture_under = ExtResource("6_ps108")
+texture_over = ExtResource("7_y1vp3")
+texture_progress = ExtResource("8_toxfo")
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 160.0
+offset_right = 266.0
+offset_bottom = 183.0
+theme_override_fonts/font = ExtResource("9_y1vp3")
+text = "Space"
+
+[connection signal="timeout" from="Control/Timer" to="Control" method="_on_timer_timeout"]
+[connection signal="area_entered" from="Control/CaptureArea" to="Control" method="_on_capture_area_area_entered"]
+[connection signal="area_exited" from="Control/CaptureArea" to="Control" method="_on_capture_area_area_exited"]

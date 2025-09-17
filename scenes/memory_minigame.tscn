@@ -1,0 +1,139 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyoptqn0vfgle"]
+
+[ext_resource type="Script" uid="uid://bgis65afoidin" path="res://scripts/memory_minigame_script.gd" id="1_kr1ae"]
+[ext_resource type="Texture2D" uid="uid://crkp7p7ldd7d" path="res://assets/sprites/Box_Orange_Square.png" id="2_v4f40"]
+[ext_resource type="FontFile" uid="uid://bgk0cfm84xg8n" path="res://assets/Fonts/PixelOperator8.ttf" id="3_rfjod"]
+[ext_resource type="Texture2D" uid="uid://dmah2j3mvsxmw" path="res://assets/sprites/white_square.png" id="4_t8wbk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rfjod"]
+texture = ExtResource("2_v4f40")
+
+[node name="MemoryMinigame" type="CanvasLayer"]
+process_mode = 3
+
+[node name="Control" type="Control" parent="."]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = 400.0
+offset_top = 150.0
+offset_right = 440.0
+offset_bottom = 190.0
+script = ExtResource("1_kr1ae")
+
+[node name="Label" type="Label" parent="Control"]
+z_index = 1
+layout_mode = 0
+offset_top = 64.0
+offset_right = 320.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("3_rfjod")
+text = "READY?"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="Control"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_rfjod")
+
+[node name="Blue" type="Sprite2D" parent="Control"]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(100, 225)
+scale = Vector2(2.5, 1)
+texture = ExtResource("4_t8wbk")
+
+[node name="Green" type="Sprite2D" parent="Control"]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(220, 225)
+scale = Vector2(2.5, 1)
+texture = ExtResource("4_t8wbk")
+
+[node name="Red" type="Sprite2D" parent="Control"]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(100, 275)
+scale = Vector2(2.5, 1)
+texture = ExtResource("4_t8wbk")
+
+[node name="Purple" type="Sprite2D" parent="Control"]
+modulate = Color(1, 0, 1, 1)
+position = Vector2(220, 275)
+scale = Vector2(2.5, 1)
+texture = ExtResource("4_t8wbk")
+
+[node name="BlueLabel" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 218.0
+offset_right = 132.0
+offset_bottom = 241.0
+theme_override_fonts/font = ExtResource("3_rfjod")
+text = "1"
+
+[node name="GreenLabel" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 217.0
+offset_right = 253.0
+offset_bottom = 240.0
+theme_override_fonts/font = ExtResource("3_rfjod")
+text = "2"
+
+[node name="RedLabel" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 268.0
+offset_right = 133.0
+offset_bottom = 291.0
+theme_override_fonts/font = ExtResource("3_rfjod")
+text = "3"
+
+[node name="PurpleLabel" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 269.0
+offset_right = 253.0
+offset_bottom = 292.0
+theme_override_fonts/font = ExtResource("3_rfjod")
+text = "4"
+
+[node name="AnsOne" type="Sprite2D" parent="Control"]
+visible = false
+position = Vector2(100, 125)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_t8wbk")
+
+[node name="AnsTwo" type="Sprite2D" parent="Control"]
+visible = false
+position = Vector2(130, 125)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_t8wbk")
+
+[node name="AnsThree" type="Sprite2D" parent="Control"]
+visible = false
+position = Vector2(160, 125)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_t8wbk")
+
+[node name="AnsFour" type="Sprite2D" parent="Control"]
+visible = false
+position = Vector2(190, 125)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_t8wbk")
+
+[node name="AnsFive" type="Sprite2D" parent="Control"]
+visible = false
+position = Vector2(220, 125)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_t8wbk")
+
+[node name="PatternTimer" type="Timer" parent="Control"]
+
+[node name="PatternColor" type="Sprite2D" parent="Control"]
+visible = false
+modulate = Color(1, 0, 1, 1)
+position = Vector2(160, 72)
+scale = Vector2(2.5, 1)
+texture = ExtResource("4_t8wbk")
+
+[connection signal="timeout" from="Control/PatternTimer" to="Control" method="_on_pattern_timer_timeout"]
